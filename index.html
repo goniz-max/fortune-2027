@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<title>별빛 공방 · 사주와 타로</title>
+<meta name="description" content="만세력으로 계산한 사주팔자와 2027 신년사주, 22장 메이저 타로까지 전부 무료. 회원가입도 결제도 없이 바로 봅니다.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="별빛 공방 홈">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="26" height="26"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".8"/><circle cx="16" cy="16" r="7" fill="none" stroke="currentColor" stroke-width=".8" opacity=".5"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4" stroke="currentColor" stroke-width="1"/><circle cx="16" cy="16" r="2.2" fill="currentColor"/></svg>
+    </span>
+    <span class="brand-text">별빛 공방</span>
+  </a>
+  <div class="topbar-right">
+    <span class="chip gold">전부 무료</span>
+    <a class="top-link" href="#faq">이용 안내</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ── HERO ───────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-art" aria-hidden="true">
+      <img src="assets/hero-celestial.svg" alt="" fetchpriority="high">
+    </div>
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="eyebrow reveal">만세력으로 읽는 사주와 타로</p>
+      <h1 class="hero-title reveal">
+        당신의 별을,<br>
+        <em>조용히 읽어드립니다</em>
+      </h1>
+      <p class="hero-sub reveal">
+        태어난 날의 여덟 글자, 2027년 열두 달, 그리고 세 장의 카드.<br>
+        결제도 가입도 없이 끝까지 읽으세요.
+      </p>
+      <div class="hero-cta reveal">
+        <button class="btn btn-gold" data-go="studio" data-tab="saju">내 사주 보기</button>
+        <button class="btn btn-line" data-go="studio" data-tab="love">연애 타로 보기</button>
+      </div>
+      <p class="hero-meta reveal">100% 무료 · 결과 카드 저장 · @hois264</p>
+    </div>
+  </section>
+
+  <!-- ── TRUST ──────────────────────────────────────────── -->
+  <section class="trust">
+    <div class="trust-grid">
+      <div class="trust-item reveal">
+        <b>절입 시각까지 반영</b>
+        <span>입춘과 열두 절기로 세운 사주</span>
+      </div>
+      <div class="trust-item reveal">
+        <b>결제·가입 없음</b>
+        <span>잠금도 코드도 없이 전부 열람</span>
+      </div>
+      <div class="trust-item reveal">
+        <b>기기에서만 계산</b>
+        <span>생년월일이 서버로 가지 않습니다</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICES ───────────────────────────────────────── -->
+  <section class="section" id="services">
+    <header class="section-head">
+      <p class="eyebrow reveal">리포트 네 가지</p>
+      <h2 class="reveal">필요한 만큼, 전부 무료로</h2>
+      <p class="section-sub reveal">미리보기와 본문이 나뉘어 있지 않습니다. 시작하면 끝까지 다 나옵니다.</p>
+    </header>
+
+    <div class="product-grid" id="serviceGrid"><!-- populated --></div>
+
+    <div class="allpass reveal" id="freeBand">
+      <div class="allpass-text">
+        <span class="chip gold">4종 전체</span>
+        <h3>네 가지 리포트 모두 무료</h3>
+        <p>사주팔자, 2027 신년사주, 연애 타로, 소원 상점. 한 번에 봐도 추가 비용이 없습니다.</p>
+      </div>
+      <div class="allpass-buy">
+        <span class="price"><small>0</small>원</span>
+        <button class="btn btn-gold sm" data-go="studio" data-tab="saju">바로 보기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STUDIO ─────────────────────────────────────────── -->
+  <section class="section studio" id="studio">
+    <header class="section-head">
+      <p class="eyebrow reveal">리포트실</p>
+      <h2 class="reveal">당신의 이야기를 시작합니다</h2>
+    </header>
+
+    <div class="tabs reveal" role="tablist" aria-label="리포트 종류">
+      <button class="tab is-on" role="tab" data-tab="saju" aria-selected="true">사주팔자</button>
+      <button class="tab" role="tab" data-tab="y2027" aria-selected="false">2027 신년</button>
+      <button class="tab" role="tab" data-tab="love" aria-selected="false">연애 타로</button>
+      <button class="tab" role="tab" data-tab="wish" aria-selected="false">소원 상점</button>
+    </div>
+
+    <div class="studio-body">
+      <!-- 사주 · 2027 -->
+      <div class="panel" id="panel-saju" role="tabpanel">
+        <form class="card form-card" id="sajuForm" autocomplete="off">
+          <div class="form-head">
+            <h3>생년월일을 알려주세요</h3>
+            <p>양력과 음력을 모두 계산합니다. 시간을 모르면 시주를 비워둡니다.</p>
+          </div>
+
+          <label class="field">
+            <span class="label">이름 <i>선택</i></span>
+            <input type="text" name="name" id="fName" placeholder="부르고 싶은 이름" maxlength="12">
+          </label>
+
+          <div class="field">
+            <span class="label">생년월일</span>
+            <div class="date-row">
+              <select id="fYear" aria-label="태어난 해"></select>
+              <select id="fMonth" aria-label="태어난 달"></select>
+              <select id="fDay" aria-label="태어난 날"></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label">달력</span>
+            <div class="seg" role="group" aria-label="달력 종류">
+              <button type="button" class="seg-btn is-on" data-solar="1">양력</button>
+              <button type="button" class="seg-btn" data-solar="0">음력</button>
+              <label class="leap" id="leapWrap" hidden>
+                <input type="checkbox" id="fLeap"> <span>윤달</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label">태어난 시간</span>
+            <label class="switch">
+              <input type="checkbox" id="fNoTime">
+              <span class="switch-track"><span class="switch-dot"></span></span>
+              <span class="switch-text">시간을 몰라요</span>
+            </label>
+            <div class="time-row" id="timeRow">
+              <select id="fHour" aria-label="시"></select>
+              <select id="fMinute" aria-label="분"></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label">성별</span>
+            <div class="seg" role="group" aria-label="성별">
+              <button type="button" class="seg-btn is-on" data-gender="f">여성</button>
+              <button type="button" class="seg-btn" data-gender="m">남성</button>
+            </div>
+          </div>
+
+          <p class="form-error" id="formError" hidden></p>
+          <button class="btn btn-gold wide" type="submit">내 사주 보기</button>
+          <p class="form-note">입력한 정보는 이 화면 안에서만 계산되고 저장되지 않습니다.</p>
+        </form>
+
+        <div class="result" id="sajuResult" hidden></div>
+      </div>
+
+      <!-- 연애 타로 -->
+      <div class="panel" id="panel-love" role="tabpanel" hidden>
+        <div class="tarot-intro">
+          <h3>세 장을 고르세요</h3>
+          <p>마음을 가라앉히고, 궁금한 사람을 떠올린 뒤 카드에 손을 얹어 보세요.</p>
+        </div>
+        <div class="spread" id="spreadLove" data-mode="love"></div>
+        <div class="tarot-actions">
+          <button class="btn btn-gold wide" id="drawLove" disabled>세 장을 고르세요 (0/3)</button>
+        </div>
+        <div class="result" id="loveResult" hidden></div>
+      </div>
+
+      <!-- 소원 상점 -->
+      <div class="panel" id="panel-wish" role="tabpanel" hidden>
+        <div class="tarot-intro">
+          <h3>소원을 마음에 담고, 세 장을 고르세요</h3>
+          <p>이루고 싶은 한 가지를 떠올린 뒤 카드를 세 번 골라 주세요.</p>
+        </div>
+        <div class="spread" id="spreadWish" data-mode="wish"></div>
+        <div class="tarot-actions">
+          <button class="btn btn-gold wide" id="drawWish" disabled>세 장을 고르세요 (0/3)</button>
+        </div>
+        <div class="result" id="wishResult" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── METHOD ─────────────────────────────────────────── -->
+  <section class="section method">
+    <header class="section-head">
+      <p class="eyebrow reveal">만드는 방식</p>
+      <h2 class="reveal">점이 아니라, 계산입니다</h2>
+    </header>
+    <ol class="method-list">
+      <li class="reveal">
+        <span class="num">01</span>
+        <div><b>만세력으로 세운 여덟 글자</b><p>태양의 황경이 15도마다 움직이는 절입 시각을 계산해 연주와 월주를 정합니다. 1900년부터 2049년까지의 음양력 변환을 함께 담았습니다.</p></div>
+      </li>
+      <li class="reveal">
+        <span class="num">02</span>
+        <div><b>십신과 강약, 그리고 용신</b><p>여덟 글자 각각에 십신을 붙이고, 월령의 무게를 반영해 신강·신약을 가립니다. 그 판정에서 이 사주에 필요한 오행 하나를 용신으로 뽑습니다.</p></div>
+      </li>
+      <li class="reveal">
+        <span class="num">03</span>
+        <div><b>2027년, 열두 달의 흐름</b><p>정미년의 월별 간지가 일간과 만나는 방식을 점수로 환산해, 힘이 실리는 달과 물러서야 할 달을 표시합니다.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ── SHARE ──────────────────────────────────────────── -->
+  <section class="section share-section">
+    <div class="share-card reveal">
+      <p class="eyebrow">같이 보기</p>
+      <h2>결과는 카드로 저장됩니다</h2>
+      <p>사주와 타로를 이미지로 저장해 스레드에 올려 보세요. 같은 고민을 가진 사람이 반응합니다. 더 많은 연애와 관계 이야기는 스레드에서 이어집니다.</p>
+      <a class="btn btn-gold" href="https://www.threads.com/@hois264" target="_blank" rel="noopener">스레드 @hois264 보기</a>
+    </div>
+  </section>
+
+  <!-- ── FAQ ────────────────────────────────────────────── -->
+  <section class="section faq" id="faq">
+    <header class="section-head">
+      <p class="eyebrow reveal">이용 안내</p>
+      <h2 class="reveal">자주 묻는 질문</h2>
+    </header>
+    <div class="faq-list">
+      <details class="reveal">
+        <summary>정말 무료인가요?</summary>
+        <p>네. 사주팔자, 2027 신년사주, 연애 타로, 소원 상점 네 가지 모두 결제 없이 끝까지 열립니다. 잠금이나 열람 코드도 없습니다.</p>
+      </details>
+      <details class="reveal">
+        <summary>사주는 어떤 기준으로 계산하나요?</summary>
+        <p>연주는 입춘 절입 시각, 월주는 열두 절의 절입 시각을 기준으로 바꿉니다. 음력 생일은 양력으로 변환하고, 밤 11시 이후에 태어난 경우는 자시로 보아 다음 날 일주로 계산합니다. 절입 시각은 천문 계산값이라 공식 만세력과 1~2분 차이가 날 수 있습니다.</p>
+      </details>
+      <details class="reveal">
+        <summary>태어난 시간을 모르면 어떻게 되나요?</summary>
+        <p>시주를 비우고 세 기둥으로 읽습니다. 일간과 월령, 나머지 글자만으로도 강약과 용신을 판단할 수 있어 리포트 내용은 거의 달라지지 않습니다.</p>
+      </details>
+      <details class="reveal">
+        <summary>입력한 생년월일은 어디로 가나요?</summary>
+        <p>이 화면 안에서만 계산되고 어디에도 저장되지 않습니다. 서버로 보내지 않으니 페이지를 닫으면 남지 않습니다.</p>
+      </details>
+      <details class="reveal">
+        <summary>결과 카드는 어떻게 저장하나요?</summary>
+        <p>리포트 맨 아래의 저장 버튼을 누르면 이미지 한 장으로 저장됩니다. 저장한 카드는 자유롭게 보내거나 올리셔도 됩니다.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">
+    <span class="brand-text">별빛 공방</span>
+    <p>사주와 타로를, 조금 더 정직하게.</p>
+  </div>
+  <div class="footer-info">
+    <p>운영 스레드 <a href="https://www.threads.com/@hois264" target="_blank" rel="noopener">@hois264</a></p>
+    <p>만세력 계산값은 참고용입니다. 의료·투자·법률 판단의 근거로 쓰지 마세요.</p>
+    <p class="footer-note">모든 리포트 무료 · 결제와 회원가입 없음</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/tarot-data.js"></script>
+<script src="js/manse.js"></script>
+<script src="js/tarot.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
