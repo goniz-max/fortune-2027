@@ -314,8 +314,21 @@ const App = (function () {
         <div><b>습관</b><span>${e.habit}</span></div>
         <div><b>먹거리</b><span>${e.food}</span></div>
       </div>
-      <p class="yong-avoid">이미 넘치는 ${res.avoidEl} ${ELEMENTS[res.avoidEl].han} 기운은 줄이는 편이 좋습니다. ${ELEMENTS[res.avoidEl].desc}을 앞세우는 선택은 한 박자 늦추세요.</p>
+      <p class="yong-avoid">${avoidText(res)}</p>
     </div>`;
+  }
+
+  function avoidText(res) {
+    const el = res.avoidEl;
+    const desc = ELEMENTS[el].desc;
+    const pari = (w, a, b) => {
+      const c = w.charCodeAt(w.length - 1);
+      return ((c - 0xac00) % 28 !== 0) ? a : b;
+    };
+    const obj = desc + pari(desc, '을', '를');
+    if (res.level === '신강') return `이미 넘치는 ${el} ${ELEMENTS[el].han} 기운은 줄이는 편이 좋습니다. ${obj} 앞세우는 선택은 한 박자 늦추세요.`;
+    if (res.level === '신약') return `${el} ${ELEMENTS[el].han} 기운이 강해지면 오히려 나를 누릅니다. ${desc} 쪽 결정은 서두르지 말고 한 사람에게 먼저 물어보세요.`;
+    return `${el} ${ELEMENTS[el].han} 기운이 가장 두껍습니다. ${obj} 앞세우는 선택은 한 번 더 점검하세요.`;
   }
 
   function sectionHTML(title, sub, paras, tip) {
