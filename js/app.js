@@ -52,7 +52,7 @@ const App = (function () {
           <h3>${p.name}</h3>
           <p>${p.desc}</p>
           <div class="product-foot">
-            <span class="free">0원</span>
+            <span class="free">결제 없이</span>
             <span class="go">열기 <i aria-hidden="true">→</i></span>
           </div>
         </div>
@@ -426,13 +426,13 @@ const App = (function () {
 
       ${sectionHTML('재물과 소비', '돈이 들어오는 방식과 새는 자리',
         [dm.money, lv.money],
-        `${e.color2} 계열의 지갑이나 카드를 쓰고, 큰 지출을 결정할 때는 ${e.dir} 쪽을 향해 앉아 한 번 더 생각해 보세요.`)}
+        `지갑이나 카드는 ${e.color2} 계열로 맞추고, 큰 지출은 하루 묵혀 결정하세요.`)}
       ${sectionHTML('직업과 적성', '힘을 써야 하는 자리',
         [dm.career, lv.career],
-        `용신이 ${res.yongsin.el}이니 ${ELEMENTS[res.yongsin.el].desc}과 연결된 일에서 성과가 빨리 납니다.`)}
+        `용신은 ${res.yongsin.el}입니다. ${ELEMENTS[res.yongsin.el].desc} 쪽 일에서 성과가 빨리 납니다.`)}
       ${sectionHTML('연애와 인연', '가까워지는 방식과 어긋나는 지점',
         [dm.love, lv.love],
-        `이번 해에는 ${res.f2027.best.slice(0, 2).join('월과 ')}월에 인연의 장면이 열립니다. 그 달에는 약속을 미루지 마세요.`)}
+        `이번 해에는 ${res.f2027.best.slice().sort((a, b) => a - b).slice(0, 2).join('월과 ')}월에 인연의 장면이 열립니다. 그 달에는 약속을 미루지 마세요.`)}
       ${sectionHTML('건강과 컨디션', '먼저 지치는 자리',
         [dm.health, lv.health],
         `${ELEMENTS[res.yongsin.el].habit} — 이 하나만 3주 해 보세요.`)}
@@ -450,7 +450,7 @@ const App = (function () {
         </div>
         <div class="year-top">
           <div class="year-kw"><p>2027년의 키워드</p><strong>${y27.keyword}</strong></div>
-          <div class="year-best"><p>세 번의 기회</p><span>${y27.best.map((m) => m + '월').join(', ')}</span></div>
+          <div class="year-best"><p>세 번의 기회</p><span>${y27.best.slice().sort((a, b) => a - b).map((m) => m + '월').join(', ')}</span></div>
         </div>
         <p class="block-note">${Y2027_YEAR.mood}</p>
       </div>
@@ -490,9 +490,9 @@ const App = (function () {
 
     let seed = 20270101;
     const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
-    for (let i = 0; i < 220; i++) {
+    for (let i = 0; i < 170; i++) {
       const x = rnd() * W, y = rnd() * H, r = rnd() * 1.9 + 0.4;
-      ctx.globalAlpha = 0.14 + rnd() * 0.7;
+      ctx.globalAlpha = 0.08 + rnd() * 0.38;
       ctx.fillStyle = rnd() > 0.82 ? '#F4E3AE' : '#F5F0E6';
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
     }
@@ -623,7 +623,7 @@ const App = (function () {
 
     ctx.fillStyle = 'rgba(245,240,230,.62)';
     ctx.font = `400 22px ${sans}`;
-    ctx.fillText(`기회의 달 ${y27.best.map((m) => m + '월').join(', ')} · 조심할 달 ${y27.caution}월`, W / 2, y + 86);
+    ctx.fillText(`기회의 달 ${y27.best.slice().sort((a, b) => a - b).map((m) => m + '월').join(', ')} · 조심할 달 ${y27.caution}월`, W / 2, y + 86);
 
     // 사주 여덟 글자
     const pillars = [
@@ -671,31 +671,34 @@ const App = (function () {
     ctx.fillText(mode === 'love' ? '오늘의 연애 세 장' : '소원 세 장', W / 2, 292);
 
     const sp = SPREADS[mode];
-    let y = 370;
+    let y = 372;
     st.cards.forEach((c, i) => {
       const card = c.card;
+      const set = mode === 'love'
+        ? (c.reversed ? card.love.rev : card.love.up)
+        : (c.reversed ? card.wish.rev : card.wish.up);
       ctx.textAlign = 'left';
       ctx.fillStyle = 'rgba(212,175,55,.9)';
       ctx.font = `400 21px ${sans}`;
       ctx.fillText(sp.pos[i].label, 150, y);
       ctx.fillStyle = '#F4E3AE';
       ctx.font = `500 40px ${serif}`;
-      ctx.fillText(`${card.n}. ${card.name}${c.reversed ? ' (역)' : ''}`, 150, y + 46);
-      ctx.fillStyle = 'rgba(245,240,230,.72)';
+      ctx.fillText(`${card.n}. ${card.name}${c.reversed ? ' (역)' : ''}`, 150, y + 48);
+      ctx.fillStyle = 'rgba(245,240,230,.82)';
       ctx.font = `400 23px ${sans}`;
-      const body = mode === 'love'
-        ? (c.reversed ? card.love.rev.msg : card.love.up.msg)
-        : (c.reversed ? card.wish.rev.msg : card.wish.up.msg);
-      const end = wrapText(ctx, body, 150, y + 90, 770, 34);
-      y = end + 96;
+      const end = wrapText(ctx, set.msg, 150, y + 92, 780, 34);
+      ctx.fillStyle = 'rgba(245,240,230,.52)';
+      ctx.font = `400 21px ${sans}`;
+      const end2 = wrapText(ctx, set.act, 150, end + 44, 780, 31);
+      y = end2 + 92;
     });
 
     ctx.strokeStyle = 'rgba(212,175,55,.28)';
-    ctx.beginPath(); ctx.moveTo(150, y - 30); ctx.lineTo(W - 150, y - 30); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(150, y - 26); ctx.lineTo(W - 150, y - 26); ctx.stroke();
     ctx.textAlign = 'center';
     ctx.fillStyle = 'rgba(244,227,174,.85)';
     ctx.font = `500 25px ${sans}`;
-    ctx.fillText('세 장을 겹쳐 읽는 처방전은 별빛 공방에서 무료로', W / 2, y + 20);
+    ctx.fillText('세 장을 겹친 종합 처방전은 별빛 공방에서 무료로', W / 2, y + 24);
 
     brandFooter(ctx, W, H, 'threads.com/@hois264');
     download(cv, `byeolbit-tarot-${mode}.png`);

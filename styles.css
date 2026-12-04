@@ -562,7 +562,7 @@ select option { background: #0B1020; color: var(--ivory); }
   font-weight: 700;
 }
 .glyph {
-  width: 100%;
+  width: min(100%, 92px);
   aspect-ratio: 1 / 1;
   display: grid;
   place-items: center;
@@ -570,7 +570,7 @@ select option { background: #0B1020; color: var(--ivory); }
   border: 1px solid rgba(245, 240, 230, .1);
   background: rgba(4, 7, 15, .55);
   font-family: var(--serif);
-  font-size: clamp(24px, 7.2vw, 32px);
+  font-size: clamp(24px, 7.2vw, 34px);
   font-weight: 500;
   color: var(--el, var(--ivory));
   text-shadow: 0 0 18px color-mix(in srgb, var(--el, #fff) 45%, transparent);
@@ -695,6 +695,9 @@ select option { background: #0B1020; color: var(--ivory); }
 .year-kw p, .year-best p { margin: 0 0 3px; font-size: 10.5px; color: rgba(245, 240, 230, .4); }
 .year-kw strong { font-family: var(--serif); font-size: 20px; color: var(--gold-light); font-weight: 600; }
 .year-best span { font-size: 14px; color: var(--ivory); }
+
+/* ── 읽기 폭 ───────────────────────────────────────── */
+.rsec p, .dm-body, .ilju-text, .block-note, .mcard-body dd, .synth-text, .pos-flow p { max-width: 74ch; }
 
 /* ── 2027 월별 카드 ────────────────────────────────── */
 .month-list { display: flex; flex-direction: column; gap: 12px; }
@@ -1009,6 +1012,7 @@ select option { background: #0B1020; color: var(--ivory); }
   .form-card .btn { max-width: 320px; justify-self: center; }
   .pillar-wrap { gap: 12px; }
   .pillar { padding: 18px 10px 16px; }
+  .pillar .glyph { width: min(100%, 104px); font-size: 44px; }
   .result { gap: 22px; }
   .result-head h3 { font-size: 30px; }
   .graph-wrap { max-width: 720px; }
