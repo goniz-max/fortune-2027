@@ -420,8 +420,8 @@ const App = (function () {
       <div class="block gongmang-card">
         <div class="block-head"><h4>공망</h4><span>비어 있는 두 자리</span></div>
         <p class="block-note">${gm.hits.length
-          ? `${gm.labels.join(', ')}이 비어 있습니다. ${gm.hits.join(', ')} 자리에 그 기운이 걸렸습니다. 이 자리는 애써도 채워지지 않는 곳이라, 힘을 덜 쏟고 다른 곳에 쓰는 편이 낫습니다.`
-          : `${gm.labels.join(', ')}이 공망입니다. 여덟 글자 안에 그 자리가 없어, 이번 사주에서는 크게 작용하지 않습니다. 걱정할 자리는 아닙니다.`}</p>
+          ? `공망은 ${gm.labels.join(', ')}입니다. ${gm.hits.join(', ')} 자리에 그 기운이 걸렸습니다. 이 자리는 애써도 채워지지 않는 곳이라, 힘을 덜 쏟고 다른 곳에 쓰는 편이 낫습니다.`
+          : `공망은 ${gm.labels.join(', ')}입니다. 여덟 글자 안에 그 자리가 없어 이번 사주에서는 크게 작용하지 않습니다. 걱정할 자리는 아닙니다.`}</p>
       </div>
 
       ${sectionHTML('재물과 소비', '돈이 들어오는 방식과 새는 자리',
@@ -466,6 +466,7 @@ const App = (function () {
         <p>이미지로 저장해 스레드에 올리면, 같은 고민을 가진 사람에게 닿습니다.</p>
         <button class="btn btn-gold wide" type="button" data-share="saju">결과 카드 이미지로 저장</button>
         <a class="btn btn-line wide" href="${THREADS}" target="_blank" rel="noopener">스레드 @hois264 보기</a>
+        <p class="cta-foot">더 많은 연애·관계 이야기는 스레드 <a href="${THREADS}" target="_blank" rel="noopener">@hois264</a>에서 이어집니다.</p>
       </div>`;
 
     $$('[data-share]', el).forEach((b) => b.addEventListener('click', () => saveShare(b.dataset.share)));
